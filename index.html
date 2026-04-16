@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dream Path</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%23F97316'/><path d='M50 15 C60 15, 70 25, 70 40 C70 55, 60 65, 50 75 C40 65, 30 55, 30 40 C30 25, 40 15, 50 15Z' fill='%23FFF' opacity='0.9'/><path d='M35 30 C40 25, 50 25, 55 30 C60 35, 60 45, 55 50 C50 55, 40 55, 35 50 C30 45, 30 35, 35 30Z' fill='%23FDBA74'/></svg>">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://api.fontsource.org/v1/fonts/inter/latin.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        dream: {
+                            50: '#FFF7ED',
+                            100: '#FFEDD5',
+                            200: '#FED7AA',
+                            300: '#FDBA74',
+                            400: '#FB923C',
+                            500: '#F97316',
+                            600: '#EA580C',
+                            700: '#C2410C',
+                            800: '#9A3412',
+                            900: '#7C2D12',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-delayed': 'float 6s ease-in-out 2s infinite',
+                        'float-slow': 'float 8s ease-in-out 1s infinite',
+                        'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
+                        'slide-up': 'slideUp 0.8s ease-out forwards',
+                        'slide-down': 'slideDown 0.5s ease-out forwards',
+                        'fade-in': 'fadeIn 1s ease-out forwards',
+                        'scale-in': 'scaleIn 0.4s ease-out forwards',
+                        'shimmer': 'shimmer 2s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+                            '50%': { transform: 'translateY(-20px) rotate(5deg)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { boxShadow: '0 0 20px rgba(249, 115, 22, 0.4)' },
+                            '50%': { boxShadow: '0 0 40px rgba(249, 115, 22, 0.8), 0 0 60px rgba(249, 115, 22, 0.4)' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(60px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                        slideDown: {
+                            '0%': { transform: 'translateY(-20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        scaleIn: {
+                            '0%': { transform: 'scale(0.9)', opacity: '0' },
+                            '100%': { transform: 'scale(1)', opacity: '1' },
+                        },
+                        shimmer: {
+                            '0%': { backgroundPosition: '-200% 0' },
+                            '100%': { backgroundPosition: '200% 0' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; }
+        
+        .bg-grid {
+            background-image: 
+                linear-gradient(rgba(249, 115, 22, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(249, 115, 22, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #F97316 0%, #EA580C 50%, #C2410C 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .btn-shimmer {
+            background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,0.3) 50%, transparent 70%);
+            background-size: 200% 100%;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.5;
+        }
+
+        .feature-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(249, 115, 22, 0.15);
+        }
+
+        .enroll-overlay {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes particle {
+            0%, 100% { transform: translateY(0) scale(1); opacity: 0.6; }
+            50% { transform: translateY(-30px) scale(1.2); opacity: 1; }
+        }
+
+        .particle {
+            animation: particle 4s ease-in-out infinite;
+        }
+
+        iframe {
+            border: none;
+            width: 100%;
+            height: 100%;
+        }
+
+        .scroll-indicator {
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(10px); }
+        }
+    </style>
+</head>
+<body class="bg-dream-50 overflow-x-hidden">
+
+    <!-- Animated Background Orbs -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <div class="orb w-96 h-96 bg-dream-400 top-20 -left-20 animate-float"></div>
+        <div class="orb w-72 h-72 bg-dream-300 top-60 right-10 animate-float-delayed"></div>
+        <div class="orb w-80 h-80 bg-dream-500 bottom-20 left-1/3 animate-float-slow"></div>
+        <div class="orb w-64 h-64 bg-dream-200 top-40 right-1/3 animate-float"></div>
+    </div>
+
+    <!-- Floating Particles -->
+    <div class="fixed inset-0 pointer-events-none z-0" id="particles"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 animate-slide-down">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 glass-card rounded-2xl mt-4 px-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-dream-400 to-dream-600 rounded-xl flex items-center justify-center shadow-lg">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+                        </svg>
+                    </div>
+                    <span class="text-xl font-bold text-gradient">Dream Path</span>
+                </div>
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#features" class="text-dream-700 hover:text-dream-500 transition-colors font-medium">Features</a>
+                    <a href="#about" class="text-dream-700 hover:text-dream-500 transition-colors font-medium">About</a>
+                    <a href="#enroll" class="text-dream-700 hover:text-dream-500 transition-colors font-medium">Enroll</a>
+                </div>
+                <button onclick="openEnrollment()" class="bg-gradient-to-r from-dream-500 to-dream-600 text-white px-5 py-2 rounded-xl font-semibold hover:from-dream-600 hover:to-dream-700 transition-all shadow-lg hover:shadow-xl transform hover:scale-105">
+                    Get Started
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center pt-20 z-10 bg-grid">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <!-- Badge -->
+            <div class="animate-fade-in inline-flex items-center gap-2 bg-white/60 backdrop-blur-sm border border-dream-200 rounded-full px-4 py-2 mb-8 shadow-sm">
+                <span class="w-2 h-2 bg-dream-500 rounded-full animate-pulse"></span>
+                <span class="text-dream-700 font-medium text-sm">Now Enrolling for 2026</span>
+            </div>
+
+            <!-- Main Heading -->
+            <h1 class="animate-slide-up text-5xl sm:text-6xl lg:text-7xl font-extrabold leading-tight mb-6" style="animation-delay: 0.2s">
+                <span class="text-dream-900">Welcome to</span><br>
+                <span class="text-gradient">Dream Path</span>
+            </h1>
+
+            <!-- Subtitle -->
+            <p class="animate-slide-up text-lg sm:text-xl text-dream-700/80 max-w-2xl mx-auto mb-4 leading-relaxed" style="animation-delay: 0.4s">
+                Where your aspirations take root and grow. Step into a world of endless possibilities, guided by expert mentors and a vibrant community.
+            </p>
+            <p class="animate-slide-up text-base text-dream-600/70 max-w-xl mx-auto mb-10" style="animation-delay: 0.5s">
+                Begin your journey today and transform your dreams into reality.
+            </p>
+
+            <!-- CTA Button -->
+            <div class="animate-slide-up flex flex-col items-center gap-4" style="animation-delay: 0.6s">
+                <button onclick="openEnrollment()" class="group relative px-10 py-5 bg-gradient-to-r from-dream-500 via-dream-400 to-dream-500 text-white text-lg font-bold rounded-2xl shadow-2xl hover:shadow-dream-400/50 transition-all duration-500 transform hover:scale-105 animate-pulse-glow overflow-hidden">
+                    <span class="relative z-10 flex items-center gap-3">
+                        <svg class="w-6 h-6 transition-transform group-hover:rotate-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                        Enrol Now
+                    </span>
+                    <div class="absolute inset-0 btn-shimmer animate-shimmer"></div>
+                </button>
+                <p class="text-dream-500/60 text-sm">Click to explore our enrollment portal</p>
+            </div>
+
+            <!-- Scroll Indicator -->
+            <div class="absolute bottom-10 left-1/2 -translate-x-1/2 scroll-indicator">
+                <svg class="w-6 h-6 text-dream-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="relative z-10 py-24 bg-gradient-to-b from-dream-50 to-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gradient mb-4">Why Choose Dream Path?</h2>
+                <p class="text-dream-600/70 max-w-2xl mx-auto">Everything you need to turn your vision into reality</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="feature-card bg-white rounded-3xl p-8 shadow-lg border border-dream-100">
+                    <div class="w-14 h-14 bg-gradient-to-br from-dream-400 to-dream-500 rounded-2xl flex items-center justify-center mb-6 shadow-md">
+                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-dream-800 mb-3">Expert Curriculum</h3>
+                    <p class="text-dream-600/70 leading-relaxed">Industry-crafted courses designed to equip you with practical skills and deep knowledge.</p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="feature-card bg-white rounded-3xl p-8 shadow-lg border border-dream-100">
+                    <div class="w-14 h-14 bg-gradient-to-br from-dream-400 to-dream-500 rounded-2xl flex items-center justify-center mb-6 shadow-md">
+                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-dream-800 mb-3">Community Support</h3>
+                    <p class="text-dream-600/70 leading-relaxed">Join a thriving community of like-minded individuals who inspire and uplift each other.</p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="feature-card bg-white rounded-3xl p-8 shadow-lg border border-dream-100">
+                    <div class="w-14 h-14 bg-gradient-to-br from-dream-400 to-dream-500 rounded-2xl flex items-center justify-center mb-6 shadow-md">
+                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-dream-800 mb-3">Personalized Growth</h3>
+                    <p class="text-dream-600/70 leading-relaxed">Tailored learning paths that adapt to your unique goals, pace, and aspirations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="relative z-10 py-24 bg-gradient-to-b from-white to-dream-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="text-4xl font-bold text-gradient mb-6">Your Dream, Our Mission</h2>
+                    <p class="text-dream-700/80 text-lg leading-relaxed mb-6">
+                        At Dream Path, we believe everyone has the potential to achieve greatness. Our platform provides the tools, guidance, and community you need to cultivate your talents and watch them bloom.
+                    </p>
+                    <ul class="space-y-4">
+                        <li class="flex items-center gap-3">
+                            <div class="w-6 h-6 bg-dream-500 rounded-full flex items-center justify-center flex-shrink-0">
+                                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/>
+                                </svg>
+                            </div>
+                            <span class="text-dream-700 font-medium">Flexible learning schedules</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <div class="w-6 h-6 bg-dream-500 rounded-full flex items-center justify-center flex-shrink-0">
+                                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/>
+                                </svg>
+                            </div>
+                            <span class="text-dream-700 font-medium">Lifetime access to resources</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <div class="w-6 h-6 bg-dream-500 rounded-full flex items-center justify-center flex-shrink-0">
+                                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/>
+                                </svg>
+                            </div>
+                            <span class="text-dream-700 font-medium">Certified completion programs</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <div class="w-6 h-6 bg-dream-500 rounded-full flex items-center justify-center flex-shrink-0">
+                                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/>
+                                </svg>
+                            </div>
+                            <span class="text-dream-700 font-medium">1-on-1 mentorship sessions</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="relative">
+                    <div class="absolute inset-0 bg-gradient-to-br from-dream-400 to-dream-600 rounded-3xl transform rotate-3 opacity-20"></div>
+                    <div class="relative bg-white rounded-3xl p-8 shadow-xl border border-dream-100">
+                        <div class="grid grid-cols-2 gap-6">
+                            <div class="text-center p-4 bg-dream-50 rounded-2xl">
+                                <div class="text-3xl font-bold text-dream-500">5K+</div>
+                                <div class="text-dream-600/70 text-sm mt-1">Active Learners</div>
+                            </div>
+                            <div class="text-center p-4 bg-dream-50 rounded-2xl">
+                                <div class="text-3xl font-bold text-dream-500">98%</div>
+                                <div class="text-dream-600/70 text-sm mt-1">Satisfaction Rate</div>
+                            </div>
+                            <div class="text-center p-4 bg-dream-50 rounded-2xl">
+                                <div class="text-3xl font-bold text-dream-500">50+</div>
+                                <div class="text-dream-600/70 text-sm mt-1">Expert Mentors</div>
+                            </div>
+                            <div class="text-center p-4 bg-dream-50 rounded-2xl">
+                                <div class="text-3xl font-bold text-dream-500">200+</div>
+                                <div class="text-dream-600/70 text-sm mt-1">Courses Available</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="enroll" class="relative z-10 py-24 bg-gradient-to-br from-dream-500 via-dream-600 to-dream-700 overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-0 left-0 w-96 h-96 bg-white rounded-full -translate-x-1/2 -translate-y-1/2"></div>
+            <div class="absolute bottom-0 right-0 w-72 h-72 bg-white rounded-full translate-x-1/3 translate-y-1/3"></div>
+        </div>
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <h2 class="text-4xl sm:text-5xl font-bold text-white mb-6">Ready to Begin Your Journey?</h2>
+            <p class="text-xl text-white/80 max-w-2xl mx-auto mb-10">Join thousands of dreamers who have already started growing with Dream Path. Your future self will thank you.</p>
+            <button onclick="openEnrollment()" class="group px-10 py-5 bg-white text-dream-600 text-lg font-bold rounded-2xl shadow-2xl hover:shadow-white/30 transition-all duration-500 transform hover:scale-105">
+                <span class="flex items-center gap-3 justify-center">
+                    Enrol Now
+                    <svg class="w-5 h-5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                    </svg>
+                </span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="relative z-10 bg-dream-900 text-white/60 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 bg-gradient-to-br from-dream-400 to-dream-600 rounded-lg flex items-center justify-center">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+                        </svg>
+                    </div>
+                    <span class="font-bold text-white">Dream Path</span>
+                </div>
+                <p class="text-sm">&copy; 2026 Dream Path. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Enrollment Modal (Embedded External Page) -->
+    <div id="enrollModal" class="fixed inset-0 z-[100] hidden">
+        <!-- Backdrop -->
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity duration-500 opacity-0" id="modalBackdrop" onclick="closeEnrollment()"></div>
+        
+        <!-- Modal Content -->
+        <div class="absolute inset-4 sm:inset-8 md:inset-12 lg:inset-16 bg-white rounded-3xl shadow-2xl overflow-hidden transform scale-95 opacity-0 transition-all duration-500" id="modalContent">
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between px-6 py-4 bg-gradient-to-r from-dream-500 to-dream-600">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 bg-white/20 rounded-lg flex items-center justify-center">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </div>
+                    <span class="text-white font-bold text-lg">Dream Patch — Enrollment Portal</span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button onclick="refreshIframe()" class="p-2 hover:bg-white/20 rounded-lg transition-colors" title="Refresh">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                        </svg>
+                    </button>
+                    <button onclick="openExternal()" class="p-2 hover:bg-white/20 rounded-lg transition-colors" title="Open in new tab">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                        </svg>
+                    </button>
+                    <button onclick="closeEnrollment()" class="p-2 hover:bg-white/20 rounded-lg transition-colors" title="Close">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Address Bar -->
+            <div class="px-6 py-3 bg-dream-50 border-b border-dream-100 flex items-center gap-3">
+                <div class="flex gap-1.5">
+                    <div class="w-2.5 h-2.5 rounded-full bg-red-400"></div>
+                    <div class="w-2.5 h-2.5 rounded-full bg-yellow-400"></div>
+                    <div class="w-2.5 h-2.5 rounded-full bg-green-400"></div>
+                </div>
+                <div class="flex-1 bg-white rounded-lg px-4 py-2 text-sm text-dream-700 font-mono shadow-sm border border-dream-200 flex items-center gap-2">
+                    <svg class="w-4 h-4 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                    </svg>
+                    <span id="urlDisplay">https://dreampatch.example.com/enroll</span>
+                </div>
+            </div>
+
+            <!-- Embedded Iframe -->
+            <div class="relative flex-1" style="height: calc(100% - 110px);">
+                <div id="loadingOverlay" class="absolute inset-0 bg-white flex flex-col items-center justify-center z-10">
+                    <div class="w-16 h-16 border-4 border-dream-200 border-t-dream-500 rounded-full animate-spin"></div>
+                    <p class="mt-4 text-dream-600 font-medium">Loading enrollment portal...</p>
+                </div>
+                <!-- 
+                    ========================================
+                    REPLACE THE URL BELOW WITH YOUR LINK
+                    ========================================
+                -->
+                <iframe id="enrollFrame" src="" allowfullscreen sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ========================================
+        // SET YOUR EXTERNAL LINK HERE
+        // ========================================
+        const ENROLLMENT_URL = 'http://inspire-grow-achieve.lovable.app/';
+        
+        const modal = document.getElementById('enrollModal');
+        const backdrop = document.getElementById('modalBackdrop');
+        const content = document.getElementById('modalContent');
+        const iframe = document.getElementById('enrollFrame');
+        const loadingOverlay = document.getElementById('loadingOverlay');
+        const urlDisplay = document.getElementById('urlDisplay');
+
+        function openEnrollment() {
+            iframe.src = ENROLLMENT_URL;
+            urlDisplay.textContent = ENROLLMENT_URL;
+            modal.classList.remove('hidden');
+            loadingOverlay.classList.remove('hidden');
+            
+            // Trigger animations
+            requestAnimationFrame(() => {
+                backdrop.classList.remove('opacity-0');
+                backdrop.classList.add('opacity-100');
+                content.classList.remove('scale-95', 'opacity-0');
+                content.classList.add('scale-100', 'opacity-100');
+            });
+            
+            // Handle iframe load
+            iframe.onload = function() {
+                setTimeout(() => {
+                    loadingOverlay.classList.add('hidden');
+                }, 500);
+            };
+
+            // Timeout fallback for loading
+            setTimeout(() => {
+                loadingOverlay.classList.add('hidden');
+            }, 5000);
+            
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeEnrollment() {
+            backdrop.classList.remove('opacity-100');
+            backdrop.classList.add('opacity-0');
+            content.classList.remove('scale-100', 'opacity-100');
+            content.classList.add('scale-95', 'opacity-0');
+            
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                iframe.src = '';
+                document.body.style.overflow = '';
+            }, 500);
+        }
+
+        function refreshIframe() {
+            loadingOverlay.classList.remove('hidden');
+            iframe.src = iframe.src;
+            iframe.onload = function() {
+                setTimeout(() => {
+                    loadingOverlay.classList.add('hidden');
+                }, 500);
+            };
+        }
+
+        function openExternal() {
+            window.open(ENROLLMENT_URL, '_blank');
+        }
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                closeEnrollment();
+            }
+        });
+
+        // Generate floating particles
+        function createParticles() {
+            const container = document.getElementById('particles');
+            const colors = ['#FB923C', '#FDBA74', '#F97316', '#FED7AA', '#EA580C'];
+            
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.cssText = `
+                    position: absolute;
+                    width: ${Math.random() * 8 + 4}px;
+                    height: ${Math.random() * 8 + 4}px;
+                    background: ${colors[Math.floor(Math.random() * colors.length)]};
+                    border-radius: 50%;
+                    left: ${Math.random() * 100}%;
+                    top: ${Math.random() * 100}%;
+                    animation-delay: ${Math.random() * 4}s;
+                    animation-duration: ${Math.random() * 4 + 3}s;
+                    opacity: ${Math.random() * 0.5 + 0.3};
+                `;
+                container.appendChild(particle);
+            }
+        }
+
+        createParticles();
+
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.feature-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'all 0.6s ease-out';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
+
